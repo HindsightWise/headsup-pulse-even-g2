@@ -7,6 +7,7 @@ Active crypto operators and builders constantly pull out their phones during mee
 **HeadsUp Pulse** solves that everyday moment for **Even Realities G2** in one continuous read-and-write workflow across **Track 01: Messaging & News (`4795`)**, **Track 02: Crypto & DeFi (`4799`)**, and **`Best Telegram Integration`**:
 - **Track 01: Messaging & News (`4795`) + Best Telegram Integration:** Polls Telegram Bot API `getUpdates` streams and filters strictly to picked channels (`@HyperliquidAlphaDesk`, `@DaosHubDubai`, `@EvenBuildersOps`). Deduplicates offsets, compresses threads into 4 lines, and sends 1-tap AI or voice replies.
 - **Track 02: Crypto & DeFi (`4799`):** Streams live **Hyperliquid** mark prices, funding, Testnet mids, and `l2Book` VWAP slippage previews alongside **Polymarket** Gamma odds. Stages 1-tap paper hedges confirmed from the **Even R1 Ring** or temple touch bar.
+- **Why Not Even AI Alone:** Even AI answers general voice queries on demand, while HeadsUp Pulse continuously filters allowlisted Telegram alpha desks, streams live Hyperliquid L2 VWAP depth and Polymarket odds, and executes one-tap R1 Ring voice replies and safe paper hedges in one private loop.
 
 ## Hackathon #2477 Judging Criteria Alignment
 
@@ -35,10 +36,12 @@ Run the end-to-end verification suite and interactive `576 x 288` Midnight Exhib
 3. Launch the local proxy and interactive Even G2 + R1 Ring workbench at `http://127.0.0.1:8787`: `npm run serve`
 4. Run unit, AST boundary, CORS, safety-lock, artistry, pixel-exact LVGL, and real WebView bridge tests (`8/8` passing): `npm test`
 
+**Connect Your Account (3 Steps):** Export `TELEGRAM_BOT_TOKEN` on your local proxy, pick allowlisted Telegram channels, and run `npm run serve` or load `outputs/headsup-pulse.ehpk` in Even Hub. Zero keys touch the glasses.
+
+- **Live Demo URL (HTTP 200, 0-Install):** https://hindsightwise.github.io/headsup-pulse-even-g2/
 - **Repository:** https://github.com/HindsightWise/headsup-pulse-even-g2
 - **Demo Video (H.264 MP4 with Official Simulator Proof):** https://raw.githubusercontent.com/HindsightWise/headsup-pulse-even-g2/main/outputs/demo_walkthrough.mp4
 - **Verified Even Hub Package (`.ehpk`):** https://raw.githubusercontent.com/HindsightWise/headsup-pulse-even-g2/main/outputs/headsup-pulse.ehpk (built with `@evenrealities/evenhub-cli@0.2.0`, `package_id: com.hindsightwise.headsuppulse`, `edition: 202601`)
-- **Zero-Error Static Preview:** Open `docs/index.html` directly in any browser or launch locally with `npm run serve`.
 
 Both `README.md` and `outputs/demo_walkthrough.mp4` include verified `576 x 288` lens proof from official `@evenrealities/evenhub-simulator@0.9.5`. The repository `README.md` also documents our **Pre-Nov-23 Open-Source, Scaffold & API Disclosure** and **AI-Assisted Coding Disclosure** (organizer `danel`, Q&A `#1562275`). It includes our **Money-Safety Notice** (paper/testnet only, HTTP `403` lock, zero custody, zero committed keys) and **5 Concrete API Feature Requests**.
 

@@ -6,9 +6,19 @@ Built for **Heads Up: Even Realities Hackathon by TVM Ventures & Daos Hub (`#247
 - **Track 01: Messaging & News (`4795`) + Special Prize (`Best Telegram Integration`):** Allowlist-only Telegram digest (`<= 4` short lines) with 1-tap AI draft approval or push-to-talk voice replies.
 - **Track 02: Crypto & DeFi (`4799`):** Live Hyperliquid perpetual pricing, hourly funding, Testnet mids, `l2Book` VWAP slippage previews, and Polymarket Gamma odds with 1-tap paper hedge confirmations.
 
-- **Standalone Static Preview:** Open [`docs/index.html`](docs/index.html) directly in any browser (zero-error static mode) or run `npm run serve` locally.
+- **Live Interactive Demo (HTTP 200, 0-Install):** [Launch Standalone Workbench](https://hindsightwise.github.io/headsup-pulse-even-g2/) (or open [`docs/index.html`](docs/index.html) directly)
 - **Demo Video (`<= 3` min H.264 MP4):** [Watch locally (`outputs/demo_walkthrough.mp4`)](outputs/demo_walkthrough.mp4) | [Direct Raw GitHub Video](https://raw.githubusercontent.com/HindsightWise/headsup-pulse-even-g2/main/outputs/demo_walkthrough.mp4)
 - **Even Hub Package (`.ehpk`):** [`outputs/headsup-pulse.ehpk`](outputs/headsup-pulse.ehpk) | [Direct Download](https://raw.githubusercontent.com/HindsightWise/headsup-pulse-even-g2/main/outputs/headsup-pulse.ehpk) (`package_id: com.hindsightwise.headsuppulse`, `edition: 202601`)
+
+### What HeadsUp Pulse Does That Even AI Cannot
+
+Even AI answers general voice queries on demand, while HeadsUp Pulse continuously filters allowlisted Telegram alpha desks, streams live Hyperliquid L2 VWAP depth and Polymarket odds, and executes one-tap R1 Ring voice replies and safe paper hedges in one private loop.
+
+### Connect Your Account (3 Steps)
+
+1. **Export your token locally:** Run `export TELEGRAM_BOT_TOKEN="<your_bot_token>"` (and optional `TELEGRAM_DEFAULT_CHAT_ID`) on your local proxy so secrets stay in server memory.
+2. **Pick allowlisted channels:** Select the priority Telegram handles you want on your glasses (`@HyperliquidAlphaDesk`, `@DaosHubDubai`, `@EvenBuildersOps`).
+3. **Launch in Even Hub:** Run `npm run serve` or load `outputs/headsup-pulse.ehpk` in Even Hub, with zero keys touching the glasses.
 
 ---
 
