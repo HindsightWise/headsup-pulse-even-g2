@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Vascular Screen Pro | Hindsight Wise LLC</title>
+  <meta name="description" content="100% on-device privacy policy for Vascular Screen Pro by Hindsight Wise LLC detailing exact Apple Health (HealthKit) read/write types, CoreMotion stillness gating, and zero external servers.">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --ink-muted: #374151;
+      --accent: #0F5C4D;
+      --accent-hover: #0B463B;
+      --accent-soft: #EBF5F2;
+      --border: #D1D5DB;
+      --radius: 12px;
+      --maxw: 920px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--accent); color: #FFFFFF; padding: 12px 16px; font-weight: 600; z-index: 100;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-wrap {
+      max-width: var(--maxw); margin: 0 auto; padding: 16px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a {
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      padding: 10px 14px; border-radius: 8px; color: var(--ink-muted); min-height: 44px;
+      display: inline-flex; align-items: center;
+    }
+    nav a:hover { background: var(--accent-soft); color: var(--accent); }
+    nav a[aria-current="page"] { background: var(--accent); color: #FFFFFF; }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 36px 20px 64px; }
+    .eyebrow { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); margin: 0 0 8px; }
+    h1 { font-size: clamp(1.85rem, 3.8vw, 2.4rem); line-height: 1.15; margin: 0 0 12px; }
+    .meta { font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 24px; }
+    section { margin-top: 32px; }
+    h2 { font-size: 1.32rem; margin: 0 0 10px; }
+    p, li { color: var(--ink-muted); }
+    ul { padding-left: 22px; margin: 0 0 14px; }
+    li { margin-bottom: 6px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    }
+    code {
+      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em; background: #F3F4F6; padding: 2px 5px; border-radius: 4px; color: var(--ink);
+    }
+    footer {
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 24px 20px; font-size: 0.9rem; color: var(--ink-muted);
+    }
+    .footer-wrap {
+      max-width: var(--maxw); margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Vascular Screen Pro</a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="eyebrow">100% ON-DEVICE PRIVACY · ZERO SERVERS</p>
+    <h1>Privacy Policy for Vascular Screen Pro</h1>
+    <p class="meta">Effective Date: December 4, 2026 &middot; Developer: Hindsight Wise LLC (Yorba Linda, CA, USA)</p>
+
+    <div class="panel">
+      <p>
+        <strong>Summary:</strong> Vascular Screen Pro does not collect, transmit, sell, or share any personal or health data. All Apple Health (<code>HealthKit</code>) and <code>CoreMotion</code> data stay strictly on your Apple Watch, iPhone, and iPad.
+      </p>
+    </div>
+
+    <section aria-labelledby="healthkit-section">
+      <h2 id="healthkit-section">1. Apple Health (HealthKit) Data Accessed</h2>
+      <p>With your explicit permission, Vascular Screen Pro reads and writes only the following Apple Health types locally on-device:</p>
+      <ul>
+        <li><strong>Read Types:</strong> Heart Rate (<code>HKQuantityTypeIdentifier.heartRate</code>), Heart Rate Variability SDNN (<code>heartRateVariabilitySDNN</code>), Heartbeat Series (<code>HKSeriesType.heartbeat()</code>), Resting Heart Rate (<code>restingHeartRate</code>), Sleep Analysis (<code>HKCategoryTypeIdentifier.sleepAnalysis</code>), Height (<code>height</code>), Blood Pressure Systolic and Diastolic (<code>bloodPressureSystolic</code>, <code>bloodPressureDiastolic</code>), and Hypertension Notifications (<code>HKCategoryTypeIdentifier.hypertensionEvent</code> on iOS/watchOS 26.2+).</li>
+        <li><strong>Write Types:</strong> Blood Pressure Systolic and Diastolic (<code>HKCorrelationTypeIdentifier.bloodPressure</code>) strictly when you manually log an upper-arm blood pressure cuff reading. The app never writes synthetic watch estimates into HealthKit.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="motion-section">
+      <h2 id="motion-section">2. CoreMotion Stillness &amp; Activity Gating</h2>
+      <p>
+        Vascular Screen Pro uses <code>CoreMotion</code> (<code>CMMotionManager</code>, <code>CMSensorRecorder</code>, and <code>CMMotionActivityManager</code>) strictly on-device to verify wrist stillness (RMS &le; 0.015 g), check forearm posture, and defer optional daytime prompts while you are walking, running, or driving. Raw motion samples are never uploaded or shared.
+      </p>
+    </section>
+
+    <section aria-labelledby="storage-section">
+      <h2 id="storage-section">3. Zero External Servers, Zero Analytics, Zero iCloud PHI</h2>
+      <ul>
+        <li><strong>No External Servers:</strong> Hindsight Wise LLC operates zero backend databases for this app. There are no user accounts, login walls, tracking pixels, advertising identifiers, or third-party analytics SDKs.</li>
+        <li><strong>No iCloud Health Storage:</strong> In compliance with Apple App Store Review Guideline 5.1.3, personal health data from HealthKit is never stored in iCloud. Watch-to-iPhone transfers use Apple's encrypted local <code>WatchConnectivity</code> (<code>WCSession</code>) channel only.</li>
+        <li><strong>No Data Sale or Disclosure:</strong> We never sell, rent, or disclose HealthKit or Motion data to third parties for advertising, marketing, or data mining.</li>
+        <li><strong>StoreKit 2 Purchases:</strong> In-App Purchases and Family Sharing entitlements are processed and verified solely by Apple StoreKit 2.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="deletion-section">
+      <h2 id="deletion-section">4. Your Control &amp; Data Deletion</h2>
+      <p>
+        Because all app data resides exclusively on your device, deleting Vascular Screen Pro immediately deletes its local 30-day trend ledger and preferences. You can also revoke HealthKit or Motion permissions at any time in Apple <strong>Settings</strong>.
+      </p>
+    </section>
+
+    <section aria-labelledby="contact-section">
+      <h2 id="contact-section">5. Contact Information</h2>
+      <p>
+        Questions regarding this Privacy Policy may be sent to Hindsight Wise LLC, Yorba Linda, CA, USA, at <a href="mailto:hindsightwise@gmail.com">hindsightwise@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div>&copy; 2026 Hindsight Wise LLC &middot; Yorba Linda, CA, USA &middot; <a href="mailto:hindsightwise@gmail.com">hindsightwise@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
