@@ -3,223 +3,375 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vascular Screen Pro — Resting Pulse &amp; Artery Trend by Hindsight Wise LLC</title>
-  <meta name="description" content="24-hour awake and supine sleep resting Pulse Wave Velocity (PWV) wellness trends, Apple Health integration, and upper-arm cuff logbook for Apple Watch, iPhone, and iPad.">
-  <style>
-    :root {
-      --bg: #FAFAF8;
-      --surface: #FFFFFF;
-      --ink: #111827;
-      --ink-muted: #374151;
-      --accent: #0F5C4D;
-      --accent-hover: #0B463B;
-      --accent-soft: #EBF5F2;
-      --border: #D1D5DB;
-      --radius: 12px;
-      --maxw: 920px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:hover { color: var(--accent-hover); }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-    .skip-link {
-      position: absolute; left: -9999px; top: 0;
-      background: var(--accent); color: #FFFFFF; padding: 12px 16px; font-weight: 600; z-index: 100;
-    }
-    .skip-link:focus { left: 16px; top: 16px; }
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      max-width: var(--maxw); margin: 0 auto; padding: 16px 20px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .brand {
-      font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
-    }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    nav a {
-      text-decoration: none; font-weight: 600; font-size: 0.95rem;
-      padding: 10px 14px; border-radius: 8px; color: var(--ink-muted); min-height: 44px;
-      display: inline-flex; align-items: center;
-    }
-    nav a:hover { background: var(--accent-soft); color: var(--accent); }
-    nav a[aria-current="page"] { background: var(--accent); color: #FFFFFF; }
-    main { max-width: var(--maxw); margin: 0 auto; padding: 36px 20px 64px; }
-    .hero { margin-bottom: 40px; }
-    .eyebrow {
-      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em;
-      color: var(--accent); margin: 0 0 8px;
-    }
-    h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
-    .lead { font-size: 1.12rem; color: var(--ink-muted); max-width: 68ch; margin: 0 0 24px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
-      padding: 10px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.96rem;
-    }
-    .btn-primary { background: var(--accent); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--accent-hover); color: #FFFFFF; }
-    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: var(--accent-soft); color: var(--accent); }
-    section { margin-top: 40px; }
-    h2 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.01em; }
-    h3 { font-size: 1.08rem; margin: 0 0 6px; }
-    p { margin: 0 0 14px; color: var(--ink-muted); }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 16px;
-    }
-    .panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
-    }
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-    code {
-      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88em; background: #F3F4F6; padding: 2px 5px; border-radius: 4px; color: var(--ink);
-    }
-    .notice {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; margin-top: 32px;
-    }
-    footer {
-      border-top: 1px solid var(--border); background: var(--surface);
-      padding: 24px 20px; font-size: 0.9rem; color: var(--ink-muted);
-    }
-    .footer-wrap {
-      max-width: var(--maxw); margin: 0 auto;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-  </style>
+  <title>Vascular Screen Pro — Apple Watch Resting Pulse, PWV &amp; Cuff Log App</title>
+  <meta name="description" content="Track 24-hour awake and sleep resting Pulse Wave Velocity (PWV), overnight artery dipping, and upper-arm blood pressure cuff logs in Apple Health. 100% on-device with zero subscriptions.">
+  <meta name="apple-itunes-app" content="app-id=6831507442">
+  <link rel="canonical" href="https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/index.html">
+  <link rel="alternate" type="text/markdown" href="https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/llms.txt" title="AI and LLM Product Fact Sheet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vascular Screen Pro — Resting Pulse &amp; Artery Trend for Apple Watch">
+  <meta property="og:description" content="24-hour awake and sleep Pulse Wave Velocity trends, 15-second Apple Watch pulse checks, and direct upper-arm cuff sync to Apple Health. Pay once, zero subscriptions.">
+  <meta property="og:url" content="https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/index.html">
+  <meta property="og:image" content="https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vascular Screen Pro — Resting Pulse &amp; Artery Trend">
+  <meta name="twitter:description" content="Works on Apple Watch Ultra 1-3, Series 6-11 &amp; SE. 100% on-device HealthKit privacy and zero subscriptions.">
+  <meta name="twitter:image" content="https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/og-preview.png">
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/#org",
+        "name": "Hindsight Wise LLC",
+        "url": "https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/index.html",
+        "email": "hindsightwise@gmail.com"
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/#app",
+        "name": "Vascular Screen Pro",
+        "operatingSystem": "iOS 17+, iPadOS 17+, watchOS 10+",
+        "applicationCategory": "HealthApplication",
+        "downloadUrl": "https://apps.apple.com/us/app/vascular-screen-pro/id6831507442",
+        "installUrl": "https://apps.apple.com/us/app/vascular-screen-pro/id6831507442",
+        "publisher": { "@id": "https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/#org" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free baseline with 15-second resting pulse checks; optional one-time Family-Shareable Lifetime Pro unlock with zero subscriptions."
+        },
+        "featureList": [
+          "Single-screen glanceable Apple Watch companion with 15-second stillness pulse check",
+          "24-hour awake and supine sleep Pulse Wave Velocity (PWV proxy) trends",
+          "Direct numeric upper-arm cuff logbook synced to Apple Health",
+          "Supports Apple Watch Ultra 1-3, Series 6-11, and SE 2nd Gen+",
+          "100% on-device HealthKit processing with zero external servers"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Vascular Screen Pro require a monthly subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Live 15-second resting pulse and stillness checks stay free forever. Full 30-day trends and Apple Family Sharing for up to 6 watches unlock with a single one-time StoreKit purchase."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Vascular Screen Pro work on Apple Watch Ultra 1 or Series 6, 7, and 8?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Apple Watch Ultra 1, Series 6-8, and SE 2nd Gen share the 3rd-generation optical heart sensor and offload 15-second pulse windows over WatchConnectivity to your paired iPhone Neural Engine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Apple Watch estimate blood pressure numbers by itself?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your watch measures resting heart rate, wrist stillness, and relative Pulse Wave Velocity trends (m/s). Blood pressure cuff numbers are entered manually from an external upper-arm monitor into Apple Health."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Upper-Arm Cuff Sync to Apple Health work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sit quietly for 5 minutes with your upper-arm cuff monitor, then type your Top (Systolic) and Bottom (Diastolic) numbers directly into the iPhone or iPad boxes and tap Save to write one verified record to Apple Health."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does any health data leave my iPhone or Apple Watch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Hindsight Wise LLC runs zero external servers, zero user accounts, and zero third-party analytics SDKs. Every HealthKit sample stays strictly on your Apple devices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many family members can share Lifetime Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both Lifetime unlocks include Apple Family Sharing, letting up to 6 household Apple Watch and iPhone users unlock full 30-day circadian history at no extra cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does 24-hour circadian tracking avoid battery drain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The app uses native Apple Health passive observers and the watch accelerometer at 50 Hz rather than continuous high-power workout loops, separating sleep, morning, daytime, post-walk, and evening windows automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Vascular Screen Pro a medical device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is a general cardiovascular wellness tool aligned with FDA 21st Century Cures Act section 3060 that tracks resting PWV trends and your manually logged upper-arm cuff readings."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header>
+  <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="index.html">Vascular Screen Pro</a>
-      <nav aria-label="Primary navigation">
+      <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html" aria-current="page">Overview</a>
+        <a href="ultra1-series8-guide.html">Ultra 1 &amp; Series 6-8</a>
+        <a href="no-subscription-bp-cuff-log.html">Cuff Log</a>
         <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a class="nav-cta" href="https://apps.apple.com/us/app/vascular-screen-pro/id6831507442" target="_blank" rel="noopener">Download App</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <div class="hero">
-      <p class="eyebrow">HINDSIGHT WISE LLC · APPLE WATCH, IPHONE &amp; IPAD</p>
-      <h1>Resting Pulse &amp; Artery Trend</h1>
-      <p class="lead">
-        Track 24-hour awake and supine sleep resting Pulse Wave Velocity (PWV) proxies, Night-to-Day Stiffness Ratios, and your upper-arm cuff logbook in plain English—processed 100% on-device with zero subscriptions.
+    <section class="hero hero-centered" aria-labelledby="hero-title">
+      <h1 id="hero-title">Calm mornings start with clear artery trends</h1>
+      <p class="hero-sub">
+        Track 24-hour resting Pulse Wave Velocity, overnight recovery, and upper-arm cuff logs in Apple Health with zero subscriptions.
       </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="support.html">Setup &amp; Customer Support</a>
-        <a class="btn btn-secondary" href="privacy.html">On-Device Privacy Policy</a>
-        <a class="btn btn-secondary" href="terms.html">Terms of Use (EULA)</a>
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/vascular-screen-pro/id6831507442" target="_blank" rel="noopener">Get Vascular Screen Pro on App Store</a>
+
+      <div class="stage-frame">
+        <div class="ring-stage">
+          <svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Vitality score 86 segmented ring">
+            <circle cx="56" cy="56" r="44" fill="none" stroke="rgba(159,232,112,0.22)" stroke-width="11" stroke-dasharray="90 276" stroke-linecap="round" transform="rotate(148 56 56)"/>
+            <circle cx="56" cy="56" r="44" fill="none" stroke="#9FE870" stroke-width="11" stroke-dasharray="78 276" stroke-linecap="round" transform="rotate(148 56 56)"/>
+            <circle cx="56" cy="56" r="44" fill="none" stroke="#F9A56B" stroke-width="11" stroke-dasharray="52 276" stroke-linecap="round" transform="rotate(276 56 56)"/>
+            <circle cx="56" cy="56" r="44" fill="none" stroke="#73B8FA" stroke-width="11" stroke-dasharray="88 276" stroke-linecap="round" transform="rotate(4 56 56)"/>
+            <text x="56" y="61" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="800">86</text>
+          </svg>
+          <div>
+            <h2>Glance on wrist, deeper trend on iPhone</h2>
+            <p>One tap on your Apple Watch captures a 15-second resting pulse check while your iPhone organizes full 24-hour stages, cuff boxes, and 12 daily habit guides.</p>
+          </div>
+        </div>
+        <div>
+          <svg width="100%" height="96" viewBox="0 0 420 96" role="img" aria-label="24-hour circadian arterial wave across sleep, morning, daytime, and evening">
+            <rect x="8" y="16" width="94" height="24" rx="12" fill="rgba(115,184,250,0.22)"/>
+            <text x="55" y="32" text-anchor="middle" fill="#C7DCD4" font-size="12" font-weight="700">Sleep</text>
+            <rect x="112" y="16" width="94" height="24" rx="12" fill="rgba(249,165,107,0.22)"/>
+            <text x="159" y="32" text-anchor="middle" fill="#F9A56B" font-size="12" font-weight="700">Morning</text>
+            <rect x="216" y="16" width="94" height="24" rx="12" fill="rgba(159,232,112,0.22)"/>
+            <text x="263" y="32" text-anchor="middle" fill="#9FE870" font-size="12" font-weight="700">Daytime</text>
+            <rect x="320" y="16" width="92" height="24" rx="12" fill="rgba(196,181,253,0.22)"/>
+            <text x="366" y="32" text-anchor="middle" fill="#E2ECE8" font-size="12" font-weight="700">Evening</text>
+            <path d="M12 78 C55 82, 85 72, 130 62 C175 52, 215 66, 265 60 C315 54, 360 68, 408 74" fill="none" stroke="#9FE870" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
-    </div>
+    </section>
 
     <section aria-labelledby="pillars-heading">
-      <h2 id="pillars-heading">24-Hour Resting Wellness Architecture</h2>
-      <div class="grid">
+      <h2 id="pillars-heading">Built for clarity on iPhone, iPad, and Apple Watch</h2>
+      <div class="feature-grid">
         <article class="panel">
-          <h3>Passive Awake &amp; Supine Sleep Capture</h3>
-          <p>Reads native Apple Health sleep staging and heartbeat intervals verified by your Apple Watch motion coprocessor (50 Hz stillness check at RMS &le; 0.015 g) without running fake background workouts.</p>
+          <h3>Single-screen Apple Watch pulse check</h3>
+          <p>See live resting BPM, Vitality score, and overnight dip ratio at a glance, then tap once for a 15-second stillness reading without endless scrolling.</p>
+          <a class="panel-link" href="ultra1-series8-guide.html">Read Ultra 1 &amp; Series 6-8 guide</a>
         </article>
         <article class="panel">
-          <h3>Five-Stratum Circadian Trends</h3>
-          <p>Separates supine sleep, morning pre-dose trough, daytime micro-rests, post-activity recovery, and evening rest to compute your resting PWV proxy (m/s) and Night-to-Day Stiffness Ratio (NDSR).</p>
+          <h3>Typed upper-arm cuff logbook</h3>
+          <p>Sit for five minutes with any home cuff monitor, type your top and bottom numbers into clear boxes, or slide to adjust before saving into Apple Health.</p>
+          <a class="panel-link" href="no-subscription-bp-cuff-log.html">See cuff sync comparison</a>
         </article>
         <article class="panel">
-          <h3>Ultra 1–3, Series 6–11 &amp; SE Parity</h3>
-          <p>Offloads 15-second resting pulse and motion windows from Apple Watch Ultra 1 (S8), Series 6–8, and SE (2nd Gen) to your paired iPhone Neural Engine, and pairs with native sensors on Series 9–11 and Ultra 2–3.</p>
+          <h3>Plain-English reading and habit coaching</h3>
+          <p>Every metric card explains what the reading means right now, practical habits that move the trend in the right direction, and why calm recovery matters.</p>
+          <a class="panel-link" href="support.html">View setup walkthrough</a>
         </article>
         <article class="panel">
-          <h3>One-Time Family-Shareable Unlock</h3>
-          <p>Live 15-second resting pulse and stillness checks stay free forever with zero account walls. Unlock 30-day circadian history and Family Sharing for up to 6 family Apple Watches with a single StoreKit 2 non-consumable purchase.</p>
+          <h3>One-time purchase with Family Sharing</h3>
+          <p>Start with free daily 15-second checks forever, or unlock 30-day history across up to 6 household Apple Watches once without recurring bills.</p>
+          <a class="panel-link" href="terms.html">Review license terms</a>
         </article>
       </div>
     </section>
 
-    <section aria-labelledby="healthkit-heading">
-      <h2 id="healthkit-heading">Apple Health (HealthKit) Integration &amp; Data Transparency</h2>
-      <p>
-        Vascular Screen Pro integrates directly with Apple Health (<code>HealthKit</code>) on iPhone, iPad, and Apple Watch. Every sample is processed locally on your device and never leaves your Apple hardware.
-      </p>
-      <div class="table-wrap">
-        <table>
+    <section aria-labelledby="compare-caption">
+      <h2 id="compare-heading">How Vascular Screen Pro compares</h2>
+      <p>Side-by-side look at pricing model, hardware compatibility, and Apple Health data ownership.</p>
+      <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
+        <table class="compare-table" style="--col-2: 'Vascular Screen Pro'; --col-3: 'Typical Subscription Tracker';">
+          <caption id="compare-caption">Vascular Screen Pro vs. recurring subscription pulse and blood pressure apps</caption>
           <thead>
             <tr>
-              <th scope="col">Access</th>
-              <th scope="col">Apple Health Data Type</th>
-              <th scope="col">Purpose Inside Vascular Screen Pro</th>
+              <th scope="col">Capability</th>
+              <th scope="col">Vascular Screen Pro</th>
+              <th scope="col">Typical Subscription Tracker</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Read</strong></td>
-              <td>Heart Rate, Resting Heart Rate, Heart Rate Variability (SDNN), Heartbeat Series</td>
-              <td>Supplies beat-to-beat resting timing intervals for 15-second and passive 24-hour resting waveform analysis.</td>
+              <th scope="row">Pricing &amp; Billing</th>
+              <td>Free 15s pulse checks; optional one-time Family Sharing unlock</td>
+              <td>Monthly or annual recurring subscription fee per user</td>
             </tr>
             <tr>
-              <td><strong>Read</strong></td>
-              <td>Sleep Analysis (Awake, Core, Deep, REM)</td>
-              <td>Identifies overnight supine sleep windows so sleep and awake stiffness trends are stratified accurately.</td>
+              <th scope="row">Apple Watch Compatibility</th>
+              <td>Ultra 1-3, Series 6-11, and SE (2nd Gen+) via iPhone offload</td>
+              <td>Often locked to newest hardware or excludes manual Watch sync</td>
             </tr>
             <tr>
-              <td><strong>Read</strong></td>
-              <td>Height</td>
-              <td>Scales aortic-to-radial arterial path length (<code>L_eff = 0.45 * height</code>) for resting PWV proxy estimation in m/s.</td>
+              <th scope="row">Data Privacy</th>
+              <td>100% on-device Apple Health &amp; CoreMotion; zero cloud servers</td>
+              <td>Cloud account login, telemetry collection, third-party analytics</td>
             </tr>
             <tr>
-              <td><strong>Read</strong></td>
-              <td>Blood Pressure (Systolic &amp; Diastolic)</td>
-              <td>Displays your own upper-arm cuff readings alongside your 30-day optical pulse trend.</td>
+              <th scope="row">Upper-Arm Cuff Sync</th>
+              <td>Direct typed boxes + synchronized sliders writing clean HealthKit entries</td>
+              <td>Slider-only input or paywalled Apple Health export</td>
             </tr>
             <tr>
-              <td><strong>Read</strong></td>
-              <td>Hypertension Notifications (iOS/watchOS 26.2+)</td>
-              <td>Opens a structured 7-day user-logged upper-arm cuff logbook when native Apple Watch notifications occur.</td>
-            </tr>
-            <tr>
-              <td><strong>Write</strong></td>
-              <td>Blood Pressure (Systolic &amp; Diastolic)</td>
-              <td>Saves only the upper-arm cuff readings you manually enter into the Arm-Cuff Logbook. Synthetic watch estimates are never written to HealthKit.</td>
+              <th scope="row">Circadian Stratification</th>
+              <td>5 strata separating sleep, morning trough, daytime, post-walk, evening</td>
+              <td>Single pooled daily average without posture or stillness gating</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="notice" aria-labelledby="wellness-heading">
-      <h2 id="wellness-heading">General Wellness &amp; Non-Diagnostic Notice</h2>
+    <section aria-labelledby="healthkit-caption">
+      <h2 id="healthkit-heading">Apple Health data transparency</h2>
+      <p>Every Apple Health (<code>HealthKit</code>) read and write permission runs strictly inside Apple hardware with zero cloud replication.</p>
+      <div tabindex="0" role="region" aria-labelledby="healthkit-caption" class="table-wrapper">
+        <table class="healthkit-table">
+          <caption id="healthkit-caption">Exact HealthKit permissions requested on iPhone, iPad, and Apple Watch</caption>
+          <thead>
+            <tr>
+              <th scope="col">Access</th>
+              <th scope="col">Apple Health Type</th>
+              <th scope="col">On-Device Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Read</th>
+              <td>Heart Rate, Resting HR, HRV (SDNN), Heartbeat Series</td>
+              <td>Computes resting beat-to-beat pulse timing for 15-second and passive resting windows.</td>
+            </tr>
+            <tr>
+              <th scope="row">Read</th>
+              <td>Sleep Analysis (Awake, Core, Deep, REM)</td>
+              <td>Isolates overnight supine sleep periods from upright daytime windows.</td>
+            </tr>
+            <tr>
+              <th scope="row">Read</th>
+              <td>Height</td>
+              <td>Scales arterial path length (<code>L_eff = 0.45 * height</code>) for resting PWV proxy estimates in m/s.</td>
+            </tr>
+            <tr>
+              <th scope="row">Read</th>
+              <td>Blood Pressure &amp; Hypertension Notifications</td>
+              <td>Displays your stored arm-cuff readings beside your 30-day optical pulse trend.</td>
+            </tr>
+            <tr>
+              <th scope="row">Write</th>
+              <td>Blood Pressure (Systolic &amp; Diastolic)</td>
+              <td>Records only cuff readings you type and save manually; optical watch metrics stay separate.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="accordion" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <details>
+        <summary>Does Vascular Screen Pro require a subscription?</summary>
+        <div class="accordion-body">
+          <p>No. Live 15-second resting pulse and stillness checks stay free forever. Full 30-day trends, circadian stages, and Family Sharing across up to 6 watches unlock once with a StoreKit non-consumable purchase.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does it work with Apple Watch Ultra 1, Series 6, Series 7, or Series 8?</summary>
+        <div class="accordion-body">
+          <p>Yes. All of those watches share the 3rd-generation optical heart sensor. Vascular Screen Pro processes resting pulse timing on your paired iPhone Neural Engine over encrypted local WatchConnectivity. <a href="ultra1-series8-guide.html">Read the hardware parity guide</a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does my Apple Watch estimate systolic or diastolic mmHg numbers?</summary>
+        <div class="accordion-body">
+          <p>No. Optical wrist sensors track resting velocity trends (Pulse Wave Velocity in m/s) and overnight dipping ratios. Upper-arm blood pressure numbers always come from a separate home cuff monitor typed into the iPhone or iPad logbook.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why are there direct numeric text boxes next to the sliders for cuff entry?</summary>
+        <div class="accordion-body">
+          <p>Sliders can feel cramped on smaller phone screens. Typing 118 and 74 directly into numeric boxes takes seconds and updates the synchronized sliders before saving one clean Blood Pressure entry into Apple Health.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does any health data upload to external servers or iCloud?</summary>
+        <div class="accordion-body">
+          <p>No. Hindsight Wise LLC operates zero backend servers and zero analytics SDKs. HealthKit samples remain strictly on your local Apple hardware. See the <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How does 6-watch Apple Family Sharing work?</summary>
+        <div class="accordion-body">
+          <p>Enable Apple Family Sharing in iOS Settings, install Vascular Screen Pro on a family member's iPhone, and tap Restore Purchases inside the unlock card.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="well-notice" aria-labelledby="wellness-heading">
+      <h2 id="wellness-heading">General wellness notice</h2>
       <p>
-        Vascular Screen Pro is a general cardiovascular wellness tool under the FDA 21st Century Cures Act &sect; 3060 (January 6, 2026 General Wellness Policy). It tracks resting Pulse Wave Velocity (PWV) proxies, Night-to-Day Stiffness Ratios, and user-logged upper-arm cuff records. It does not estimate blood pressure in mmHg from your Apple Watch, is not a medical device, does not detect or prevent heart attacks or strokes, and does not provide medication dosing or clinical treatment advice. Always measure blood pressure with a validated upper-arm cuff and consult a qualified healthcare professional.
+        Vascular Screen Pro is a general cardiovascular wellness tool under the FDA 21st Century Cures Act section 3060 (January 6, 2026 General Wellness Policy). It tracks resting Pulse Wave Velocity (PWV) proxies, Night-to-Day Stiffness Ratios, and user-entered upper-arm cuff records. It does not estimate blood pressure in mmHg from an Apple Watch sensor, is not a medical device, does not detect or prevent heart attacks or strokes, and does not guide medication dosing. Always measure blood pressure with a validated upper-arm cuff and consult a qualified healthcare professional.
       </p>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="footer-wrap">
-      <div>&copy; 2026 Hindsight Wise LLC &middot; Yorba Linda, CA, USA &middot; <a href="mailto:hindsightwise@gmail.com">hindsightwise@gmail.com</a></div>
-      <div class="footer-links">
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
+      <div class="footer-top">
+        <h2>Vascular Screen Pro</h2>
+        <a class="btn btn-dark" href="https://apps.apple.com/us/app/vascular-screen-pro/id6831507442" target="_blank" rel="noopener">Download on App Store</a>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Product Guides</h3>
+          <a href="index.html">Overview &amp; FAQ</a>
+          <a href="ultra1-series8-guide.html">Ultra 1 &amp; Series 6-8 Guide</a>
+          <a href="no-subscription-bp-cuff-log.html">No-Subscription Cuff Log</a>
+        </div>
+        <div class="footer-col">
+          <h3>Support &amp; Legal</h3>
+          <a href="support.html">Customer Support</a>
+          <a href="privacy.html">On-Device Privacy Policy</a>
+          <a href="terms.html">Terms of Use (EULA)</a>
+        </div>
+        <div class="footer-col">
+          <h3>Machine-Readable Docs</h3>
+          <a href="llms.txt">llms.txt Product Summary</a>
+          <a href="llms-full.txt">llms-full.txt Technical Spec</a>
+          <a href="sitemap.xml">XML Sitemap</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Hindsight Wise LLC &middot; Yorba Linda, CA, USA &middot; <a href="mailto:hindsightwise@gmail.com">hindsightwise@gmail.com</a>
       </div>
     </div>
   </footer>

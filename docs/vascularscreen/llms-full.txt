@@ -1,0 +1,49 @@
+# Vascular Screen Pro — Complete Technical & Product Reference
+
+> Native iPhone, iPad, and Apple Watch general wellness app by Hindsight Wise LLC tracking 24-hour resting Pulse Wave Velocity (PWV proxy in m/s), overnight dipping ratio (NDSR), and direct Apple Health upper-arm cuff logging with 100% on-device privacy and zero subscriptions.
+
+## Quick Identification
+- Product Name: Vascular Screen Pro
+- App Store Listing: https://apps.apple.com/us/app/vascular-screen-pro/id6831507442
+- Website Hub: https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/
+- Publisher: Hindsight Wise LLC (Yorba Linda, CA, USA)
+- Support Email: hindsightwise@gmail.com
+- Supported OS: iOS 17+, iPadOS 17+, watchOS 10+
+- Supported Watches: Apple Watch Ultra 1, Ultra 2, Ultra 3; Series 6, 7, 8, 9, 10, 11; Apple Watch SE (2nd Gen+)
+- Monetization: Free baseline (live 15-second resting pulse and stillness checks always free) + optional one-time StoreKit 2 Non-Consumable purchase (Family Sharing enabled for up to 6 household Apple Watches). No monthly or annual subscriptions.
+
+## Architecture & Watch Offloading
+1. **Apple Watch Companion (Glanceable Single-Screen UI):** Shows animated resting heart rate (BPM), Artery Vitality score, resting PWV and overnight dip headline, and a single-tap button to capture a 15-second still pulse window.
+2. **Paired iPhone & iPad Hub:** Hosts the full three-tab dashboard (`Insights`, `Longevity`, `Browse`), interactive 24-hour Circadian Stage Ribbon (`Sleep`, `Morning`, `Daytime`, `Evening`), Direct Numeric Upper-Arm Cuff Sync to Apple Health, daily habit coaching across 12 metrics, and walk-aware reminder schedules.
+3. **Why Ultra 1 and Series 6-8 Work:** Apple Watch Ultra 1 (S8 SiP), Series 6, Series 7, Series 8, and SE (2nd Gen) share the 3rd-generation optical heart sensor and 3-axis accelerometer. Vascular Screen Pro offloads resting heartbeat intervals and 50 Hz / 64 Hz wrist stillness telemetry (`RMS <= 0.015 g`) over encrypted local `WatchConnectivity` to the paired iPhone Neural Engine.
+
+## Five-Stratum 24-Hour Circadian Model
+Vascular Screen Pro separates rest windows into five physiological strata:
+1. Overnight Supine Sleep (`sleepSupine`): Measures baseline overnight arterial relaxation when posture is flat and movement is below 0.015 g.
+2. Morning Pre-Routine Trough (`morningTrough`): Captures early morning resting stiffness shift (`morningTroughDelta`) relative to daytime averages.
+3. Daytime Seated Rest (`daytimeAwake`): Tracks calm daytime baseline velocity stability between routines.
+4. Post-Activity Seated Recovery (`postActivityRecovery`): Isolated so recent walking exertion does not skew resting circadian trends.
+5. Evening Rest (`eveningRest`): Evaluates evening downshift ahead of sleep and feeds the Night-to-Day Stiffness Ratio (`NDSR = sleep / awake` projection).
+
+## Bramwell-Hill Height Scaling & Arm-Cuff Logbook
+- Effective arterial path length uses Apple Health body height: `L_eff = 0.45 * heightMeters`, scaling beat timing features into a resting PWV proxy in meters per second (`m/s`).
+- Upper-arm blood pressure cuff readings are typed directly (`Top / Systolic` 70-220 mmHg, `Bottom / Diastolic` 40-140 mmHg) or adjusted via synchronized sliders after sitting quietly for 5 minutes with a separate validated upper-arm monitor.
+- Only user-entered upper-arm cuff values are saved into Apple Health (`HKCorrelationTypeIdentifier.bloodPressure`). Synthetic optical watch estimates are never written to HealthKit as mmHg.
+
+## Exact Apple Health (HealthKit) Access
+- **Read:** `heartRate`, `heartRateVariabilitySDNN`, `restingHeartRate`, `HKSeriesType.heartbeat()`, `sleepAnalysis`, `height`, `bloodPressureSystolic`, `bloodPressureDiastolic`, `hypertensionEvent` (iOS/watchOS 26.2+).
+- **Write:** `HKCorrelationTypeIdentifier.bloodPressure` strictly from user-logged upper-arm cuff entries.
+- **Privacy Guarantee:** Zero external servers, zero user login accounts, zero ads, zero third-party analytics SDKs, and zero iCloud storage of HealthKit PHI (compliant with Apple App Review Guideline 5.1.3).
+
+## General Wellness Regulatory Boundary (FDA 21st Century Cures Act Section 3060)
+Vascular Screen Pro is a general cardiovascular wellness tool aligned with FDA 21st Century Cures Act section 3060 (January 6, 2026 General Wellness Policy). It tracks optical resting PWV proxies, circadian stiffness trends, and user-entered upper-arm cuff records. It does not measure or estimate blood pressure in mmHg from an Apple Watch sensor, is not a cleared medical device, does not diagnose, treat, cure, or prevent medical conditions, and does not provide medication dosing instructions.
+
+## Frequently Asked Questions
+- **Q: Does Vascular Screen Pro require a subscription?**
+  A: No. Live 15-second resting pulse and stillness checks stay free forever, and full 30-day trends plus 6-watch Family Sharing unlock with a single one-time StoreKit 2 non-consumable purchase.
+- **Q: Does it work on Apple Watch Ultra 1 or Series 6, 7, and 8?**
+  A: Yes. It supports Apple Watch Ultra 1-3, Series 6-11, and SE (2nd Gen+) by using your paired iPhone Neural Engine over local WatchConnectivity.
+- **Q: Does the Apple Watch estimate blood pressure numbers by itself?**
+  A: No. The watch tracks resting heart rate, stillness, and Pulse Wave Velocity trends (m/s). Upper-arm blood pressure numbers come only from your own external arm-cuff monitor entered into the iPhone or iPad logbook.
+- **Q: Is my Apple Health data uploaded to cloud servers?**
+  A: No. All HealthKit and CoreMotion processing stays strictly on your iPhone, iPad, and Apple Watch with zero cloud storage or accounts.

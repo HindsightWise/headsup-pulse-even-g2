@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple Watch Ultra 1 &amp; Series 6-8 Arterial Stiffness Guide — Vascular Screen Pro</title>
+  <meta name="description" content="How Vascular Screen Pro uses 3rd-gen optical heart sensor parity on Apple Watch Ultra 1, Series 6-8, and SE via paired iPhone Neural Engine offloading and 50 Hz stillness checks.">
+  <meta name="apple-itunes-app" content="app-id=6831507442">
+  <link rel="canonical" href="https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/ultra1-series8-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Apple Watch Ultra 1 &amp; Series 6-8 Arterial Stiffness Guide">
+  <meta property="og:description" content="Why Ultra 1 and Series 6-8 optical sensors measure clean resting Pulse Wave Velocity trends when offloaded cleanly to your paired iPhone.">
+  <meta property="og:image" content="https://hindsightwise.github.io/headsup-pulse-even-g2/vascularscreen/og-preview.png">
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Apple Watch Ultra 1, Series 6-8 & SE Arterial Stiffness Guide",
+    "description": "Technical explanation of 3rd-generation Apple Watch optical sensor parity, 50 Hz CoreMotion stillness gating, and Companion iPhone Neural Engine offloading.",
+    "author": {
+      "@type": "Organization",
+      "name": "Hindsight Wise LLC"
+    },
+    "about": {
+      "@type": "MobileApplication",
+      "name": "Vascular Screen Pro",
+      "downloadUrl": "https://apps.apple.com/us/app/vascular-screen-pro/id6831507442"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Vascular Screen Pro</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="ultra1-series8-guide.html" aria-current="page">Ultra 1 &amp; Series 6-8</a>
+        <a href="no-subscription-bp-cuff-log.html">Cuff Log</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a class="nav-cta" href="https://apps.apple.com/us/app/vascular-screen-pro/id6831507442" target="_blank" rel="noopener">Download App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="guide-title">
+      <h1 id="guide-title">Your Apple Watch Ultra 1 or Series 8 already carries the sensor</h1>
+      <p class="hero-sub">
+        Apple introduced its 3rd-generation optical heart sensor with Series 6 and Ultra 1. Vascular Screen Pro brings resting arterial trend tracking to those watches via your paired iPhone.
+      </p>
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/vascular-screen-pro/id6831507442" target="_blank" rel="noopener">Get Vascular Screen Pro on App Store</a>
+    </section>
+
+    <section aria-labelledby="parity-heading">
+      <h2 id="parity-heading">3rd-generation optical sensor parity across watch models</h2>
+      <p>
+        Apple Watch Series 6, Series 7, Series 8, Ultra 1, and SE (2nd Gen+) capture multi-wavelength optical heartbeat intervals paired with a 3-axis accelerometer. Newer S9 and S10 watches run Apple's native vascular alert features on-chip, while earlier watches have the optical hardware without the newer notification layer.
+      </p>
+      <div tabindex="0" role="region" aria-labelledby="hardware-caption" class="table-wrapper">
+        <table class="compare-table" style="--col-2: 'Optical &amp; Motion Hardware'; --col-3: 'Vascular Screen Pro Mode';">
+          <caption id="hardware-caption">Supported Apple Watch hardware models and execution modes</caption>
+          <thead>
+            <tr>
+              <th scope="col">Watch Generation</th>
+              <th scope="col">Optical &amp; Motion Hardware</th>
+              <th scope="col">Vascular Screen Pro Mode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Ultra 1 (S8 SiP) &amp; Series 6-8</th>
+              <td>3rd-gen optical heart sensor + 3-axis MEMS accelerometer</td>
+              <td>15s capture + passive HealthKit offloaded to paired iPhone Neural Engine</td>
+            </tr>
+            <tr>
+              <th scope="row">Apple Watch SE (2nd Gen+)</th>
+              <td>2nd/3rd-gen optical rate + 3-axis stillness motion coprocessor</td>
+              <td>Companion iPhone Neural Engine evaluation and awake/sleep trends</td>
+            </tr>
+            <tr>
+              <th scope="row">Series 9-11 &amp; Ultra 2-3</th>
+              <td>3rd-gen optical sensor + S9/S10 Neural Engine</td>
+              <td>Dual-mode wrist + iPhone dashboard with native notification parity tracking</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="stillness-heading">
+      <h2 id="stillness-heading">Why stillness gating and circadian sleep separation matter</h2>
+      <p>
+        Daytime wrist checks can easily suffer from arm swinging, caffeine, or recent stair climbs. Vascular Screen Pro prevents dirty averages using three deterministic checks on-device:
+      </p>
+      <ul>
+        <li><strong>Wrist stillness threshold:</strong> CoreMotion checks 3-axis acceleration variance and accepts windows only when movement RMS stays at or below <code>0.015 g</code>.</li>
+        <li><strong>Walk-aware prompt deferral:</strong> Optional daytime reminders delay by 25 minutes automatically if you are walking or driving.</li>
+        <li><strong>Five-stratum separation:</strong> Supine overnight sleep, early morning baseline, calm daytime rests, post-walk recovery, and evening rest sit in separate buckets so overnight relaxation stands out clearly.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="pwv-math-heading">
+      <h2 id="pwv-math-heading">Height-scaled resting PWV proxy and habits that improve it</h2>
+      <p>
+        Using your stored height from Apple Health (<code>L_eff = 0.45 * heightMeters</code>), Vascular Screen Pro translates beat timing and pulse curvature features into a resting Pulse Wave Velocity proxy in meters per second. Slower resting velocity reflects calmer, more compliant arteries.
+      </p>
+      <div class="feature-grid">
+        <article class="panel">
+          <h3>Consistent bedtime and cool sleep room</h3>
+          <p>Deep supine sleep drops nighttime stiffness noticeably compared to fragmented late nights.</p>
+        </article>
+        <article class="panel">
+          <h3>Morning walk before afternoon caffeine</h3>
+          <p>Brief light movement early in the day steadies daytime recovery without inflating morning trough readings.</p>
+        </article>
+        <article class="panel">
+          <h3>Weekly upper-arm cuff check</h3>
+          <p>Sit calmly for five minutes with an upper-arm cuff and log Top and Bottom numbers into iPhone to anchor your 30-day velocity chart.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="well-notice" aria-labelledby="guide-wellness">
+      <h2 id="guide-wellness">General wellness boundary</h2>
+      <p>
+        Vascular Screen Pro is a general cardiovascular wellness tool under FDA 21st Century Cures Act section 3060. It does not predict blood pressure in mmHg from wrist optics and is not a medical device. Measure blood pressure with an upper-arm cuff and consult a healthcare professional for clinical guidance.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <div class="footer-top">
+        <h2>Try it on your Ultra 1 or Series 8</h2>
+        <a class="btn btn-dark" href="https://apps.apple.com/us/app/vascular-screen-pro/id6831507442" target="_blank" rel="noopener">Get on App Store</a>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Hindsight Wise LLC &middot; <a href="index.html">Overview</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
